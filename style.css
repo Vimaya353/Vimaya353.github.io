@@ -1,0 +1,136 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@400;600&display=swap");
+
+:root {
+  --background: #1e1450;
+  --text: #fdfcff;
+  --yellow: #ffd23f;
+  --pink: #ff5d8f;
+  --teal: #3ee6c4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Figtree", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+a {
+  color: var(--teal);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--yellow);
+}
+
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(3rem, 11vw, 7rem);
+  color: var(--yellow);
+  text-shadow: 0.06em 0.06em 0 var(--pink);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.9rem 1.8rem;
+  background: var(--yellow);
+  color: var(--background);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--pink);
+  transition: transform 0.2s;
+}
+
+.button:hover {
+  transform: translate(-3px, -3px);
+}
+
+#skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+}
+
+#skills li {
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+}
+
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--text);
+  color: var(--background);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 8px 8px 0 var(--teal);
+  transition: transform 0.2s;
+}
+
+.card:nth-child(even) {
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.card:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+.card a {
+  color: var(--background);
+  font-weight: 600;
+  margin-right: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button, .card { transition: none; }
+}
