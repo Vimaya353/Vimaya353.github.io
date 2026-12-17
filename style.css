@@ -113,3 +113,33 @@ button {
   html { scroll-behavior: auto; }
   .card { transition: none; }
 }
+
+.hero .side {
+  flex: 0 1 380px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero .side h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+.hero .side p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+#certifications ul {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+#certifications li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
