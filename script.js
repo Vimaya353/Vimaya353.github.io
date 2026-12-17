@@ -1,4 +1,5 @@
 const user = "Vimaya353";
+const pages = "https://vimaya353.github.io/";
 
 // [repo name, title, group, description, live link, tags]
 const projects = [
@@ -8,68 +9,94 @@ const projects = [
   ["inventory-app", "Inventory App", "Full stack", "An app to manage items and categories in a store.", "", "Express, EJS, PostgreSQL"],
   ["whereswaldo", "Where's Waldo", "Full stack", "A photo tagging game: find the hidden characters.", "", "Node, Express, Prisma"],
   ["shopping-cart", "Shopping Cart", "Front end", "An online shop with a working cart.", "", "React, React Router, Vitest"],
-  ["memory-card", "Memory Card", "Front end", "A game that tests your memory: never click a card twice.", "https://vimaya353.github.io/memory-card/", "React, Vite, CSS"],
+  ["memory-card", "Memory Card", "Front end", "A game that tests your memory: never click a card twice.", pages + "memory-card/", "React, Vite, CSS"],
   ["cv-application", "CV Builder", "Front end", "Fill in your details and preview your CV.", "https://cv-application-vert-beta.vercel.app", "React, Vite"],
-  ["Project-Weather-App", "Weather App", "Front end", "Search a place and see its weather.", "https://vimaya353.github.io/Project-Weather-App/", "JavaScript, Webpack"],
-  ["Project-Todo-list", "Todo List", "Front end", "A todo list that saves your tasks in the browser.", "https://vimaya353.github.io/Project-Todo-list/", "JavaScript, Webpack"],
+  ["Project-Weather-App", "Weather App", "Front end", "Search a place and see its weather.", pages + "Project-Weather-App/", "JavaScript, Webpack"],
+  ["Project-Todo-list", "Todo List", "Front end", "A todo list that saves your tasks in the browser.", pages + "Project-Todo-list/", "JavaScript, Webpack"],
   ["Battleship", "Battleship", "Front end", "The classic ship-sinking strategy game.", "", "JavaScript, Webpack, Jest"],
+  ["Project-Restaurant-Page", "Restaurant Page", "Front end", "A restaurant website built with JavaScript.", pages + "Project-Restaurant-Page/", "JavaScript"],
+  ["Project-Tic-Tac-Toe", "Tic Tac Toe", "Basics", "The classic three-in-a-row game.", "", "JavaScript"],
+  ["Project-Library", "Library", "Basics", "Keep track of the books you read.", "", "JavaScript, CSS"],
+  ["Project-Calculator", "Calculator", "Basics", "A calculator that runs in the browser.", "", "JavaScript"],
+  ["Project-Etch-a-Sketch", "Etch-a-Sketch", "Basics", "Draw on a grid with your mouse.", "", "JavaScript"],
+  ["Project-Rock-Paper-Scissors", "Rock Paper Scissors", "Basics", "Play against the computer.", "", "JavaScript"],
+  ["Landing-page", "Landing Page", "Basics", "A landing page layout.", pages + "Landing-page/", "HTML, CSS"],
+  ["odin-recipes", "Recipes", "Basics", "A small collection of recipes.", pages + "odin-recipes/", "HTML"],
 ];
 
-const list = document.querySelector("#project-list");
+// Creates an element, with optional class and text
+function make(tag, className = "", text = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
 
 function makeLink(text, url) {
-  const link = document.createElement("a");
-  link.textContent = text;
+  const link = make("a", "", text);
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener";
   return link;
 }
 
+function makeCard([repo, title, group, description, live, tags], index) {
+  const preview = make("div", "preview");
+  const image = make("img");
+  image.src = `images/${repo}.png`;
+  image.alt = `Screenshot of ${title}`;
+  image.onerror = () => image.remove();
+  preview.append(image, make("span", "number", String(index + 1).padStart(2, "0")));
+
+  const tagList = make("ul", "tags");
+  for (const tag of tags.split(", ")) tagList.append(make("li", "", tag));
+
+  const links = make("div", "links");
+  if (live) links.append(makeLink("Live demo", live));
+  links.append(makeLink("Source code", `https://github.com/${user}/${repo}`));
+
+  const body = make("div", "body");
+  body.append(make("span", "group", group), make("h3", "", title), make("p", "", description), tagList, links);
+
+  const card = make("article", "card");
+  card.append(preview, body);
+  return card;
+}
+
+const list = document.querySelector("#project-list");
+const filters = make("div", "filters");
+
 function showProjects(group) {
-  list.textContent = "";
-
-    for (const [repo, title, type, description, live, tags] of projects) {
-    if (group !== "All" && group !== type) continue;
-
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-
-    const text = document.createElement("p");
-    text.textContent = description;
-
-        const image = document.createElement("img");
-    image.src = `images/${repo}.png`;
-    image.alt = `Screenshot of ${title}`;
-    image.onerror = () => image.remove();
-    card.append(image);
-
-    const tagLine = document.createElement("p");
-    tagLine.className = "tags";
-    tagLine.textContent = tags;
-
-    if (repo === "messaging-app" || repo === "file-uploader") {
-      card.classList.add("featured");
-    }
-
-    card.append(heading, text, makeLink("Code", `https://github.com/${user}/${repo}`));
-    if (live) card.append(makeLink("Live demo", live));
-    list.append(card);
+  const chosen = projects.filter((p) => group === "All" || p[2] === group);
+  list.replaceChildren(...chosen.map(makeCard));
+  for (const button of filters.children) {
+    button.classList.toggle("active", button.textContent === group);
   }
 }
 
-const filters = document.createElement("div");
-filters.className = "filters";
-
-for (const group of ["All", "Full stack", "Front end"]) {
-  const button = document.createElement("button");
-  button.textContent = group;
+for (const group of ["All", "Full stack", "Front end", "Basics"]) {
+  const button = make("button", "", group);
   button.addEventListener("click", () => showProjects(group));
   filters.append(button);
 }
-
 list.before(filters);
 showProjects("All");
+
+// Numbers strip, counted from the list above
+const stats = [
+  ["Projects built", projects.length],
+  ["Full-stack apps", projects.filter((p) => p[2] === "Full stack").length],
+  ["Live demos", projects.filter((p) => p[4]).length],
+];
+for (const [label, value] of stats) {
+  const box = make("div", "stat", label);
+  box.append(make("strong", "", value));
+  document.querySelector("#stats").append(box);
+}
+
+// Light and dark mode
+const themeButton = document.querySelector("#theme");
+themeButton.addEventListener("click", () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  themeButton.textContent = dark ? "Light mode" : "Dark mode";
+});

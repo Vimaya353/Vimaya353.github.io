@@ -10,44 +10,41 @@
 <body>
   <header>
     <nav>
-      <a href="#about">About</a>
+      <a class="brand" href="#">Vimaya</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <button id="theme" type="button">Dark mode</button>
     </nav>
   </header>
 
   <main>
-    <section id="hero">
-      <h1>Hi, I'm Vimaya.</h1>
-      <p>I build websites, and I'm looking for my first developer job.</p>
-      <a class="button" href="#projects">See my projects</a>
+    <section class="hero">
+      <div>
+        <h1>Projects built by <span>Vimaya</span></h1>
+        <p>Everything I've made while learning web development, from my first HTML page to full-stack apps. I'm looking for my first developer job.</p>
+        <a class="button primary" href="#projects">View projects</a>
+        <a class="button" href="https://github.com/Vimaya353">GitHub</a>
+      </div>
+      <img class="portrait" src="images/me.jpg" alt="Portrait of Vimaya" onerror="this.remove()">
     </section>
 
-    <section id="about">
-      <h2>About me</h2>
-      <p>I'm learning web development with The Odin Project. I enjoy turning ideas into things people can click and use.</p>
-    </section>
+    <section id="stats" class="stats"></section>
 
     <section id="projects">
       <h2>Projects</h2>
       <div id="project-list"></div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-        <li>Git and GitHub</li>
-      </ul>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I'm learning web development with The Odin Project. I enjoy turning ideas into things people can click and use.</p>
+      <p>I work with HTML, CSS, JavaScript, React, Node, Express, Git and GitHub.</p>
     </section>
 
     <section id="contact">
       <h2>Contact me</h2>
-      <p><a href="mailto:arionlester88@gmail.com">Email me</a></p>
-      <p><a href="https://github.com/Vimaya353">My GitHub</a></p>
+      <a class="button primary" href="mailto:you@example.com">Email me</a>
     </section>
   </main>
 </body>
