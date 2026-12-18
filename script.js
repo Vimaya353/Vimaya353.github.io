@@ -60,7 +60,7 @@ function makeCard([repo, title, group, description, live, tags], index) {
   for (const tag of tags.split(", ")) tagList.append(make("li", "", tag));
 
   const links = make("div", "links");
-  if (live) links.append(makeLink("Live demo", live));
+    if (live && group !== "Basics") links.append(makeLink("Live demo", live));
   links.append(makeLink("Source code", `https://github.com/${user}/${repo}`));
 
   const body = make("div", "body");
