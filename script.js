@@ -107,3 +107,65 @@ themeButton.addEventListener("click", () => {
   const dark = document.documentElement.classList.toggle("dark");
   themeButton.textContent = dark ? "Light mode" : "Dark mode";
 });
+
+// ---------- Extra effects (switched off for "reduce motion") ----------
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasMouse = window.matchMedia("(hover: hover)").matches;
+
+if (!reduceMotion && hasMouse) {
+  // Soft stars and bubbles that follow the mouse
+  const sparkleColors = ["#ffb3c7", "#a9c8ff", "#a8e6c3", "#ffe08a", "#cdb4ff"];
+  let lastSparkle = 0;
+
+  document.addEventListener("mousemove", (event) => {
+    const now = Date.now();
+    if (now - lastSparkle < 60) return;
+    lastSparkle = now;
+
+    const sparkle = make("span", Math.random() < 0.5 ? "sparkle bubble" : "sparkle star");
+    const size = 8 + Math.random() * 14;
+    sparkle.style.width = `${size}px`;
+    sparkle.style.height = `${size}px`;
+    sparkle.style.left = `${event.clientX}px`;
+    sparkle.style.top = `${event.clientY}px`;
+    sparkle.style.setProperty("--c", sparkleColors[Math.floor(Math.random() * sparkleColors.length)]);
+    sparkle.style.setProperty("--dx", `${Math.round(Math.random() * 60 - 30)}px`);
+    sparkle.addEventListener("animationend", () => sparkle.remove());
+    document.body.append(sparkle);
+  });
+
+  // Project cards lean towards the mouse
+  let tiltedCard = null;
+
+  list.addEventListener("mousemove", (event) => {
+    const card = event.target.closest(".card");
+    if (tiltedCard && tiltedCard !== card) tiltedCard.style.transform = "";
+    tiltedCard = card;
+    if (!card) return;
+
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    card.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+  });
+
+  list.addEventListener("mouseleave", () => {
+    if (tiltedCard) tiltedCard.style.transform = "";
+    tiltedCard = null;
+  });
+
+  // The big headline tilts gently
+  const hero = document.querySelector(".hero");
+  const title = document.querySelector(".hero h1");
+
+  hero.addEventListener("mousemove", (event) => {
+    const box = hero.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    title.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 6}deg)`;
+  });
+
+  hero.addEventListener("mouseleave", () => {
+    title.style.transform = "";
+  });
+}

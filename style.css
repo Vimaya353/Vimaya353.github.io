@@ -202,3 +202,50 @@ button {
 .contact-links .button {
   margin: 0;
 }
+
+/* Stars and bubbles */
+.sparkle {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  margin: -6px 0 0 -6px;
+  opacity: 0;
+  animation: float-up 1.2s ease-out forwards;
+}
+
+.sparkle.bubble {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: radial-gradient(circle at 30% 30%, #fff, transparent 45%), var(--c);
+}
+
+.sparkle.star {
+  background: var(--c);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+@keyframes float-up {
+  0%   { opacity: 0.85; transform: translate(0, 0) scale(0.6) rotate(0); }
+  100% { opacity: 0;    transform: translate(var(--dx), -70px) scale(1.2) rotate(120deg); }
+}
+
+/* 3D headline */
+.hero h1 {
+  transform-origin: left center;
+  transition: transform 0.2s ease-out;
+}
+
+h1 span {
+  --depth: color-mix(in srgb, var(--accent) 60%, #000);
+  text-shadow:
+    1px 1px 0 var(--depth),
+    2px 2px 0 var(--depth),
+    3px 3px 0 var(--depth),
+    4px 4px 0 var(--depth),
+    5px 5px 0 var(--depth),
+    7px 7px 14px rgba(0, 0, 0, 0.25);
+}
+
+.card {
+  will-change: transform;
+}
