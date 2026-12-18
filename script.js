@@ -44,6 +44,8 @@ function makeLink(text, url) {
 
 function makeCard([repo, title, group, description, live, tags], index) {
   const card = make("article", "card");
+    card.dataset.group = group;
+  card.dataset.live = live && group !== "Basics" ? "1" : "";
   const number = String(index + 1).padStart(2, "0");
 
   const preview = make("div", "preview");
@@ -89,15 +91,38 @@ for (const group of ["All", "Full stack", "Front end", "Basics"]) {
 list.before(filters);
 showProjects("All");
 
-// Numbers strip, counted from the list above
+// Numbers strip. Hover a box: arrows fall and the matching cards light up
 const stats = [
-  ["Projects built", projects.length],
-  ["Full-stack apps", projects.filter((p) => p[2] === "Full stack").length],
-  ["Live demos", projects.filter((p) => p[4]).length],
+  ["Projects built", projects.length, () => true],
+  ["Full-stack apps", projects.filter((p) => p[2] === "Full stack").length, (card) => card.dataset.group === "Full stack"],
+  ["Live demos", projects.filter((p) => p[4] && p[2] !== "Basics").length, (card) => card.dataset.live === "1"],
 ];
-for (const [label, value] of stats) {
-  const box = make("div", "stat", label);
+
+function dropArrows(box) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 7; i++) {
+    const arrow = make("span", "arrow", "↓");
+    arrow.style.left = `${8 + i * 13}%`;
+    arrow.style.animationDelay = `${i * 0.09}s`;
+    arrow.addEventListener("animationend", () => arrow.remove());
+    box.append(arrow);
+  }
+}
+
+function lightUp(matcher, on) {
+  for (const card of list.children) {
+    card.classList.toggle("related", on && matcher(card));
+  }
+}
+
+for (const [label, value, matcher] of stats) {
+  const box = make("a", "stat", label);
+  box.href = "#projects";
   box.append(make("strong", "", value));
+  box.addEventListener("mouseenter", () => { dropArrows(box); lightUp(matcher, true); });
+  box.addEventListener("mouseleave", () => lightUp(matcher, false));
+  box.addEventListener("focus", () => lightUp(matcher, true));
+  box.addEventListener("blur", () => lightUp(matcher, false));
   document.querySelector("#stats").append(box);
 }
 
@@ -170,21 +195,3 @@ if (!reduceMotion && hasMouse) {
   });
 }
 
-// ---------- 3D About me card ----------
-const aboutCard = document.querySelector(".side");
-
-if (aboutCard && !reduceMotion && hasMouse) {
-  aboutCard.addEventListener("mousemove", (event) => {
-    const box = aboutCard.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-
-    aboutCard.style.transform = `perspective(1000px) rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
-    aboutCard.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
-    aboutCard.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
-  });
-
-  aboutCard.addEventListener("mouseleave", () => {
-    aboutCard.style.transform = "";
-  });
-}
