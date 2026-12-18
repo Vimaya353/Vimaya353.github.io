@@ -249,3 +249,42 @@ h1 span {
 .card {
   will-change: transform;
 }
+
+/* 3D About me card */
+.hero .side {
+  position: relative;
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18), 0 8px 0 var(--accent);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  --gx: 50%;
+  --gy: 50%;
+}
+
+/* Light glare that follows the mouse */
+.hero .side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.35), transparent 45%);
+}
+
+/* Layers floating at different distances */
+.hero .side .portrait {
+  margin-top: 0;
+  transform: translateZ(70px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+}
+
+.hero .side h2 {
+  transform: translateZ(45px);
+}
+
+.hero .side p {
+  transform: translateZ(25px);
+}

@@ -169,3 +169,22 @@ if (!reduceMotion && hasMouse) {
     title.style.transform = "";
   });
 }
+
+// ---------- 3D About me card ----------
+const aboutCard = document.querySelector(".side");
+
+if (aboutCard && !reduceMotion && hasMouse) {
+  aboutCard.addEventListener("mousemove", (event) => {
+    const box = aboutCard.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+
+    aboutCard.style.transform = `perspective(1000px) rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
+    aboutCard.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+    aboutCard.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+  });
+
+  aboutCard.addEventListener("mouseleave", () => {
+    aboutCard.style.transform = "";
+  });
+}
