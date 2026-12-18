@@ -3,16 +3,18 @@ const pages = "https://vimaya353.github.io/";
 
 // [repo name, title, group, description, live link, tags]
 const projects = [
+  ["odin-book", "Odin-Book", "Full stack", "A social media app with user accounts.", "https://odin-book-fzjb.onrender.com/login", "Express, EJS, Prisma, PostgreSQL, Passport"],
   ["messaging-app", "Messaging App", "Full stack", "An app for sending messages between users.", "", "React, Node, Express, Prisma, JWT"],
-  ["file-uploader", "File Uploader", "Full stack", "A simple cloud storage app for uploading and organising files.", "", "Express, EJS, Prisma, Passport, Multer, Cloudinary"],
+  ["file-uploader", "File Uploader", "Full stack", "A simple cloud storage app for uploading and organising files.", "https://file-uploader-j1pv.onrender.com/", "Express, EJS, Prisma, Passport, Multer, Cloudinary"],
   ["members-only", "Members Only", "Full stack", "A private clubhouse with sign-up and member permissions.", "", "Express, EJS, PostgreSQL, Passport"],
   ["inventory-app", "Inventory App", "Full stack", "An app to manage items and categories in a store.", "", "Express, EJS, PostgreSQL"],
-  ["whereswaldo", "Where's Waldo", "Full stack", "A photo tagging game: find the hidden characters.", "", "Node, Express, Prisma"],
-  ["shopping-cart", "Shopping Cart", "Front end", "An online shop with a working cart.", "", "React, React Router, Vitest"],
+  ["whereswaldo", "Where's Waldo", "Full stack", "A photo tagging game: find the hidden characters.", "https://whereswaldo-0dmv.onrender.com/", "Node, Express, Prisma"],
+  ["shopping-cart", "Shopping Cart", "Front end", "An online shop with a working cart.", "https://vimaya-shopping-cart.vercel.app/", "React, React Router, Vitest"],
   ["memory-card", "Memory Card", "Front end", "A game that tests your memory: never click a card twice.", pages + "memory-card/", "React, Vite, CSS"],
   ["cv-application", "CV Builder", "Front end", "Fill in your details and preview your CV.", "https://cv-application-vert-beta.vercel.app", "React, Vite"],
   ["Project-Weather-App", "Weather App", "Front end", "Search a place and see its weather.", pages + "Project-Weather-App/", "JavaScript, Webpack"],
   ["Project-Todo-list", "Todo List", "Front end", "A todo list that saves your tasks in the browser.", pages + "Project-Todo-list/", "JavaScript, Webpack"],
+  ["Project-Homepage", "Homepage", "Front end", "A responsive personal homepage layout.", pages + "Project-Homepage/", "HTML, CSS"],
   ["Battleship", "Battleship", "Front end", "The classic ship-sinking strategy game.", "", "JavaScript, Webpack, Jest"],
   ["Project-Restaurant-Page", "Restaurant Page", "Front end", "A restaurant website built with JavaScript.", pages + "Project-Restaurant-Page/", "JavaScript"],
   ["Project-Tic-Tac-Toe", "Tic Tac Toe", "Basics", "The classic three-in-a-row game.", "", "JavaScript"],
