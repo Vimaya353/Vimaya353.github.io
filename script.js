@@ -43,12 +43,18 @@ function makeLink(text, url) {
 }
 
 function makeCard([repo, title, group, description, live, tags], index) {
+  const card = make("article", "card");
+  const number = String(index + 1).padStart(2, "0");
+
   const preview = make("div", "preview");
   const image = make("img");
   image.src = `images/${repo}.png`;
   image.alt = `Screenshot of ${title}`;
-  image.onerror = () => image.remove();
-  preview.append(image, make("span", "number", String(index + 1).padStart(2, "0")));
+  image.onerror = () => {
+    preview.remove();
+    card.classList.add("no-image");
+  };
+  preview.append(image);
 
   const tagList = make("ul", "tags");
   for (const tag of tags.split(", ")) tagList.append(make("li", "", tag));
@@ -58,9 +64,8 @@ function makeCard([repo, title, group, description, live, tags], index) {
   links.append(makeLink("Source code", `https://github.com/${user}/${repo}`));
 
   const body = make("div", "body");
-  body.append(make("span", "group", group), make("h3", "", title), make("p", "", description), tagList, links);
+  body.append(make("span", "group", `${number} · ${group}`), make("h3", "", title), make("p", "", description), tagList, links);
 
-  const card = make("article", "card");
   card.append(preview, body);
   return card;
 }
